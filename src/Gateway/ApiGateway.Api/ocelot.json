@@ -1,0 +1,127 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/identity/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "identity-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/identity/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/config/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "config-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/config/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/quality/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "quality-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/quality/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/measurement/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "measurement-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/measurement/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/gage/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "gage-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/gage/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/analytics/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "analytics-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/analytics/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/workflow/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "workflow-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/workflow/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/notification/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "notification-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/notification/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/document/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "document-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/document/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/production/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "production-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/production/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/inventory/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "inventory-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/inventory/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/audit-logging/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "audit-logging-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/audit-logging/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/data-collection/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "data-collection-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/data-collection/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/mes-edge/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "mes-edge-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/mes-edge/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    },
+    {
+      "DownstreamPathTemplate": "/api/mes-historian/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "mes-historian-service", "Port": 8080 }],
+      "UpstreamPathTemplate": "/mes-historian/{everything}",
+      "UpstreamHttpMethod": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      "Priority": 1
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5000"
+  }
+}

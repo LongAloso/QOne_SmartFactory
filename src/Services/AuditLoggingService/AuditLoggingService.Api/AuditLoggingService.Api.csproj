@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>AuditLoggingService.Api</RootNamespace>
+    <UserSecretsId>qone-audit-logging-dev</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AuditLoggingService.Application\AuditLoggingService.Application.csproj" />
+    <ProjectReference Include="..\AuditLoggingService.Infrastructure\AuditLoggingService.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks.Observability\BuildingBlocks.Observability.csproj" />
+  </ItemGroup>
+</Project>

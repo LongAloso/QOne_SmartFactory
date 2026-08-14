@@ -1,0 +1,87 @@
+name: qone-smartfactory
+
+x-service-environment: &service-environment
+  ASPNETCORE_ENVIRONMENT: Production
+  ASPNETCORE_URLS: http://+:8080
+  RabbitMq__Host: ${RABBITMQ_HOST}
+  RabbitMq__VirtualHost: ${RABBITMQ_VHOST}
+  RabbitMq__Username: ${RABBITMQ_USER}
+  RabbitMq__Password: ${RABBITMQ_PASSWORD}
+  Database__ApplyChangesOnStartup: "false"
+
+x-service-policy: &service-policy
+  restart: unless-stopped
+
+services:
+  api-gateway:
+    <<: *service-policy
+    image: ${REGISTRY}/api-gateway:${IMAGE_TAG}
+    ports: ["8080:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__GatewayDb: Server=${SQL_HOST};Database=QOneApiGateway;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False
+      Gateway__AdminApiKey: ${GATEWAY_ADMIN_API_KEY}
+      Gateway__ApplyDatabaseChangesOnStartup: "false"
+      GlobalConfiguration__BaseUrl: ${GATEWAY_PUBLIC_URL}
+
+  identity-service:
+    <<: *service-policy
+    image: ${REGISTRY}/identity-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneIdentityService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  config-service:
+    <<: *service-policy
+    image: ${REGISTRY}/config-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneConfigService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  quality-service:
+    <<: *service-policy
+    image: ${REGISTRY}/quality-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneQualityService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  measurement-service:
+    <<: *service-policy
+    image: ${REGISTRY}/measurement-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneMeasurementService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  gage-service:
+    <<: *service-policy
+    image: ${REGISTRY}/gage-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneGageService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  analytics-service:
+    <<: *service-policy
+    image: ${REGISTRY}/analytics-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneAnalyticsService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  workflow-service:
+    <<: *service-policy
+    image: ${REGISTRY}/workflow-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneWorkflowService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  notification-service:
+    <<: *service-policy
+    image: ${REGISTRY}/notification-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneNotificationService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  document-service:
+    <<: *service-policy
+    image: ${REGISTRY}/document-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneDocumentService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  production-service:
+    <<: *service-policy
+    image: ${REGISTRY}/production-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneProductionService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  inventory-service:
+    <<: *service-policy
+    image: ${REGISTRY}/inventory-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneInventoryService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  audit-logging-service:
+    <<: *service-policy
+    image: ${REGISTRY}/audit-logging-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneAuditLoggingService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  data-collection-service:
+    <<: *service-policy
+    image: ${REGISTRY}/data-collection-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneDataCollectionService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  mes-edge-service:
+    <<: *service-policy
+    image: ${REGISTRY}/mes-edge-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneMesEdgeService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }
+  mes-historian-service:
+    <<: *service-policy
+    image: ${REGISTRY}/mes-historian-service:${IMAGE_TAG}
+    environment: { <<: *service-environment, ConnectionStrings__ServiceDb: "Server=${SQL_HOST};Database=QOneMesHistorianService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False" }

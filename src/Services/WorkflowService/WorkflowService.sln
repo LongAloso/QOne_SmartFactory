@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowService.Api", "WorkflowService.Api\WorkflowService.Api.csproj", "{0ED84FCE-1EB5-4B73-B58A-4721691BC929}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowService.Application", "WorkflowService.Application\WorkflowService.Application.csproj", "{278E9A34-35EC-401C-97CE-D2D97DE7C48C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowService.Domain", "WorkflowService.Domain\WorkflowService.Domain.csproj", "{9D2A890C-568E-4DEF-AD06-2FCF8D88F1E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowService.Infrastructure", "WorkflowService.Infrastructure\WorkflowService.Infrastructure.csproj", "{74BD219C-6E7C-426C-8B31-631689B7EA55}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WorkflowService.Tests", "WorkflowService.Tests\WorkflowService.Tests.csproj", "{1C79AED2-E3E1-4294-847F-91BD3FA92163}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0ED84FCE-1EB5-4B73-B58A-4721691BC929}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0ED84FCE-1EB5-4B73-B58A-4721691BC929}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0ED84FCE-1EB5-4B73-B58A-4721691BC929}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0ED84FCE-1EB5-4B73-B58A-4721691BC929}.Release|Any CPU.Build.0 = Release|Any CPU
+		{278E9A34-35EC-401C-97CE-D2D97DE7C48C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{278E9A34-35EC-401C-97CE-D2D97DE7C48C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{278E9A34-35EC-401C-97CE-D2D97DE7C48C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{278E9A34-35EC-401C-97CE-D2D97DE7C48C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D2A890C-568E-4DEF-AD06-2FCF8D88F1E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D2A890C-568E-4DEF-AD06-2FCF8D88F1E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D2A890C-568E-4DEF-AD06-2FCF8D88F1E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D2A890C-568E-4DEF-AD06-2FCF8D88F1E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74BD219C-6E7C-426C-8B31-631689B7EA55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74BD219C-6E7C-426C-8B31-631689B7EA55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74BD219C-6E7C-426C-8B31-631689B7EA55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74BD219C-6E7C-426C-8B31-631689B7EA55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C79AED2-E3E1-4294-847F-91BD3FA92163}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C79AED2-E3E1-4294-847F-91BD3FA92163}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C79AED2-E3E1-4294-847F-91BD3FA92163}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C79AED2-E3E1-4294-847F-91BD3FA92163}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

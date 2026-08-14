@@ -1,0 +1,14 @@
+services:
+  audit-logging-service:
+    image: ${REGISTRY}/audit-logging-service:${IMAGE_TAG}
+    restart: unless-stopped
+    ports: ["5012:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__ServiceDb: Server=${SQL_HOST};Database=QOneAuditLoggingService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False
+      RabbitMq__Host: ${RABBITMQ_HOST}
+      RabbitMq__VirtualHost: ${RABBITMQ_VHOST}
+      RabbitMq__Username: ${RABBITMQ_USER}
+      RabbitMq__Password: ${RABBITMQ_PASSWORD}
+      Database__ApplyChangesOnStartup: "false"

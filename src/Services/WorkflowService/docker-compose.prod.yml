@@ -1,0 +1,14 @@
+services:
+  workflow-service:
+    image: ${REGISTRY}/workflow-service:${IMAGE_TAG}
+    restart: unless-stopped
+    ports: ["5007:8080"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__ServiceDb: Server=${SQL_HOST};Database=QOneWorkflowService;User Id=${SQL_USER};Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=False
+      RabbitMq__Host: ${RABBITMQ_HOST}
+      RabbitMq__VirtualHost: ${RABBITMQ_VHOST}
+      RabbitMq__Username: ${RABBITMQ_USER}
+      RabbitMq__Password: ${RABBITMQ_PASSWORD}
+      Database__ApplyChangesOnStartup: "false"
